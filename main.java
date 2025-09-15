@@ -14,17 +14,19 @@ public class main {
         imagenRGB.getGraphics().drawImage(imagen, 0, 0, null);
 
         // Creamos una instancia del tipo de Procesador de Imagenes que querramos
-        CambiarColorTotal prueba = new CambiarColorTotal(0,imagenRGB.getHeight(),imagenRGB);
-        //CambiarMitad prueba = new CambiarMitad(0, imagenRGB.getHeight(), imagenRGB);
+        CambiarColorTotal prueba = new CambiarColorTotal(0, imagenRGB.getHeight(), imagenRGB);
+        // CambiarMitad prueba = new CambiarMitad(0, imagenRGB.getHeight(), imagenRGB);
 
         /*
          * Creamos una instancia de un ForkJoinPool, que es un tipo especial
          * diseñado para ejecutar tareas paralelas usando múltiples hilos.
          */
-        ForkJoinPool pool = new ForkJoinPool();
-        pool.invoke(prueba);
+        try (
+                ForkJoinPool pool = new ForkJoinPool()) {
+            pool.invoke(prueba);
+        }
 
-        BufferedImage nueva = prueba.imagenNueva();
+        // BufferedImage nueva = prueba.imagenNueva();
 
         File salida = new File("C:\\Users\\natal\\OneDrive\\Escritorio\\patitoNuevo.jpg");
         ImageIO.write(imagenRGB, "jpg", salida);
